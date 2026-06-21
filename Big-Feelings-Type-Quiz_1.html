@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Big-Feelings Type? | The Scorpio Reset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Baskerville&family=Lora:ital@0;1&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#15110D; --ember:#FF1A3C; --wine:#7A2444;
+    --bone:#F1E6D6; --ink:#241A14; --fog:#D9CCBE; --fog-dim:#8C7C6D;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--obsidian); min-height:100vh; }
+  body{
+    font-family:'Lora', serif; color:var(--fog);
+    display:flex; align-items:center; justify-content:center;
+    padding:32px 18px; line-height:1.5;
+  }
+  .card{
+    max-width:560px; width:100%; position:relative;
+  }
+  .frame{
+    border:1px solid #3A2E26; border-radius:4px; padding:44px 34px 38px 34px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0));
+  }
+  .eyebrow{
+    font-family:'Poppins', sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--ember); font-weight:600; margin-bottom:14px; text-align:center;
+  }
+  h1{
+    font-family:'GFS Baskerville', serif; font-size:30px; line-height:1.2; color:var(--bone);
+    font-weight:400; text-align:center; margin-bottom:16px;
+  }
+  .intro-text{
+    font-size:15px; text-align:center; color:var(--fog); margin-bottom:28px;
+  }
+  .stinger{ width:46px; height:32px; display:block; margin:0 auto 18px auto; }
+
+  .progress{
+    display:flex; gap:6px; justify-content:center; margin-bottom:28px;
+  }
+  .dot{ width:7px; height:7px; border-radius:50%; background:#3A2E26; transition:background .2s; }
+  .dot.active{ background:var(--ember); }
+  .dot.done{ background:var(--wine); }
+
+  .question{ display:none; }
+  .question.show{ display:block; }
+  .qnum{
+    font-family:'Poppins', sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--fog-dim); text-align:center; margin-bottom:10px;
+  }
+  .qtext{
+    font-family:'GFS Baskerville', serif; font-size:21px; line-height:1.35; color:var(--bone);
+    text-align:center; margin-bottom:26px; font-weight:400;
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; }
+  .opt{
+    font-family:'Lora', serif; font-size:14.5px; color:var(--fog);
+    background:rgba(241,230,214,0.03); border:1px solid #3A2E26; border-radius:4px;
+    padding:14px 16px; text-align:left; cursor:pointer; transition:all .15s;
+  }
+  .opt:hover{ border-color:var(--ember); background:rgba(255,26,60,0.06); }
+  .opt:active{ transform:scale(0.99); }
+
+  .btn-row{ display:flex; justify-content:center; margin-top:6px; }
+  .btn{
+    font-family:'Poppins', sans-serif; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    font-weight:600; color:var(--obsidian); background:var(--ember); border:none;
+    padding:15px 36px; border-radius:3px; cursor:pointer; transition:opacity .15s;
+  }
+  .btn:hover{ opacity:0.88; }
+  .btn.secondary{
+    background:transparent; color:var(--fog); border:1px solid #3A2E26;
+  }
+
+  .intro-screen, .result-screen{ display:none; text-align:center; }
+  .intro-screen.show, .result-screen.show{ display:block; }
+
+  .result-mark{ width:84px; height:70px; display:block; margin:0 auto 14px auto; }
+  .result-name{
+    font-family:'GFS Baskerville', serif; font-size:13px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--ember); text-align:center; margin-bottom:6px;
+  }
+  .result-title{
+    font-family:'GFS Baskerville', serif; font-size:32px; color:var(--bone); text-align:center;
+    margin-bottom:18px; font-weight:400;
+  }
+  .result-desc{ font-size:15px; text-align:center; color:var(--fog); margin-bottom:26px; }
+  .result-cta{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .result-link{
+    font-family:'Poppins', sans-serif; font-size:12px; letter-spacing:1px; color:var(--fog-dim);
+    text-decoration:underline; cursor:pointer; margin-top:10px;
+  }
+  .footer-mark{ text-align:center; margin-top:26px; font-family:'Poppins', sans-serif; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--fog-dim); }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="frame">
+
+    <!-- INTRO -->
+    <div class="intro-screen show" id="intro">
+      <svg class="stinger" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14,68 C36,76 56,68 64,48 C70,30 60,16 78,10 C90,6 102,12 98,24" stroke="#FF1A3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="98" cy="24" r="5" fill="#FF1A3C"/>
+      </svg>
+      <div class="eyebrow">A Two-Minute Quiz</div>
+      <h1>What's Your<br>Big-Feelings Type?</h1>
+      <p class="intro-text">Five quick questions. One honest answer about how you actually feel things — and which guide was built for exactly that.</p>
+      <div class="btn-row"><button class="btn" onclick="startQuiz()">Take The Quiz</button></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz">
+      <div class="progress" id="progress"></div>
+
+      <div class="question" data-q="0">
+        <div class="qnum">Question 1 of 5</div>
+        <div class="qtext">When something upsets you, what's your first instinct?</div>
+        <div class="options">
+          <div class="opt" data-val="volcano">Say something I might regret right away</div>
+          <div class="opt" data-val="icestorm">Go quiet and pull away</div>
+          <div class="opt" data-val="detective">Replay it for hours, figuring out exactly what happened and why</div>
+          <div class="opt" data-val="phoenix">Feel it hard, then suddenly feel completely done with it</div>
+        </div>
+      </div>
+
+      <div class="question" data-q="1">
+        <div class="qnum">Question 2 of 5</div>
+        <div class="qtext">How do you usually realize you're holding onto something?</div>
+        <div class="options">
+          <div class="opt" data-val="volcano">Someone tells me I "exploded" over something small</div>
+          <div class="opt" data-val="icestorm">I notice days later that I've gone distant with someone</div>
+          <div class="opt" data-val="detective">I'm still thinking about it a full week later</div>
+          <div class="opt" data-val="phoenix">I surprise myself by suddenly not caring at all anymore</div>
+        </div>
+      </div>
+
+      <div class="question" data-q="2">
+        <div class="qnum">Question 3 of 5</div>
+        <div class="qtext">What's true about how you forgive?</div>
+        <div class="options">
+          <div class="opt" data-val="volcano">I forgive fast, in the heat of it — then bring it up again later anyway</div>
+          <div class="opt" data-val="icestorm">I forgive quietly, but part of the wall stays up</div>
+          <div class="opt" data-val="detective">I need to fully understand "why" before I can let go</div>
+          <div class="opt" data-val="phoenix">Once I'm done, I'm done. No looking back, ever</div>
+        </div>
+      </div>
+
+      <div class="question" data-q="3">
+        <div class="qnum">Question 4 of 5</div>
+        <div class="qtext">Your friends would describe your emotions as&hellip;</div>
+        <div class="options">
+          <div class="opt" data-val="volcano">Loud, fast, impossible to miss</div>
+          <div class="opt" data-val="icestorm">A locked door</div>
+          <div class="opt" data-val="detective">Layers within layers</div>
+          <div class="opt" data-val="phoenix">All-or-nothing</div>
+        </div>
+      </div>
+
+      <div class="question" data-q="4">
+        <div class="qnum">Question 5 of 5</div>
+        <div class="qtext">What do you need most when you're overwhelmed?</div>
+        <div class="options">
+          <div class="opt" data-val="volcano">To let it out immediately, even if it's messy</div>
+          <div class="opt" data-val="icestorm">Space. Alone. No questions.</div>
+          <div class="opt" data-val="detective">To talk it through until it actually makes sense</div>
+          <div class="opt" data-val="phoenix">A full reset — start over completely</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="result-screen" id="result-volcano">
+      <svg class="result-mark" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45,170 L100,60 L120,95 L140,60 L195,170 Z" fill="none" stroke="#FF1A3C" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M105,75 L115,40 L125,60 L135,30 L130,70" fill="none" stroke="#FF1A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="118" cy="28" r="6" fill="#FF1A3C"/>
+      </svg>
+      <div class="result-name">Your Type Is</div>
+      <div class="result-title">The Volcano</div>
+      <p class="result-desc">You feel it big and it comes out fast — before you've even decided to let it. The Volcano companion guide gives you the in-the-moment tools to slow the eruption without dimming the intensity.</p>
+      <div class="result-cta">
+        <button class="btn" onclick="window.location.href='https://stan.store/jennifercee/p/the-volcano'">Get The Volcano Guide &rarr;</button>
+        <a class="result-link" href="https://stan.store/jennifercee/p/the-scorpio-reset">or get the full Scorpio Reset guide</a>
+      </div>
+    </div>
+
+    <div class="result-screen" id="result-icestorm">
+      <svg class="result-mark" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120,30 L120,170 M55,55 L185,145 M185,55 L55,145" stroke="#FF1A3C" stroke-width="8" stroke-linecap="round"/>
+        <path d="M120,30 L104,48 M120,30 L136,48 M120,170 L104,152 M120,170 L136,152" stroke="#FF1A3C" stroke-width="6" stroke-linecap="round"/>
+        <path d="M55,55 L62,76 M55,55 L78,50 M185,145 L178,124 M185,145 L162,150" stroke="#FF1A3C" stroke-width="6" stroke-linecap="round"/>
+        <path d="M185,55 L178,76 M185,55 L162,50 M55,145 L62,124 M55,145 L78,150" stroke="#FF1A3C" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div class="result-name">Your Type Is</div>
+      <div class="result-title">The Ice Storm</div>
+      <p class="result-desc">When it's too much, you go quiet and the door shuts. The Ice Storm companion guide shows you how to release without losing the people who actually matter.</p>
+      <div class="result-cta">
+        <button class="btn" onclick="window.location.href='https://stan.store/jennifercee/p/the-ice-storm'">Get The Ice Storm Guide &rarr;</button>
+        <a class="result-link" href="https://stan.store/jennifercee/p/the-scorpio-reset">or get the full Scorpio Reset guide</a>
+      </div>
+    </div>
+
+    <div class="result-screen" id="result-detective">
+      <svg class="result-mark" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="90" r="48" fill="none" stroke="#FF1A3C" stroke-width="9"/>
+        <path d="M134,124 L182,172" stroke="#FF1A3C" stroke-width="14" stroke-linecap="round"/>
+        <path d="M78,90 C78,75 88,66 100,66" stroke="#FF1A3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="result-name">Your Type Is</div>
+      <div class="result-title">The Detective</div>
+      <p class="result-desc">You don't just feel things — you investigate them until you understand every angle. The Detective companion guide gets you out of the loop without losing the clarity you're actually looking for.</p>
+      <div class="result-cta">
+        <button class="btn" onclick="window.location.href='https://stan.store/jennifercee/p/the-detective'">Get The Detective Guide &rarr;</button>
+        <a class="result-link" href="https://stan.store/jennifercee/p/the-scorpio-reset">or get the full Scorpio Reset guide</a>
+      </div>
+    </div>
+
+    <div class="result-screen" id="result-phoenix">
+      <svg class="result-mark" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120,178 L120,128" stroke="#FF1A3C" stroke-width="10" stroke-linecap="round"/>
+        <path d="M118,140 L28,104 L60,150 L18,172 L92,160 Z" fill="#FF1A3C"/>
+        <path d="M122,140 L212,104 L180,150 L222,172 L148,160 Z" fill="#FF1A3C"/>
+        <path d="M120,132 C96,108 90,72 120,32 C150,72 144,108 120,132 Z" fill="#FF1A3C"/>
+      </svg>
+      <div class="result-name">Your Type Is</div>
+      <div class="result-title">The Phoenix</div>
+      <p class="result-desc">You don't do partial feelings. All in, then burned down, then rebuilt. The Phoenix companion guide was basically written for you.</p>
+      <div class="result-cta">
+        <button class="btn" onclick="window.location.href='https://stan.store/jennifercee/p/the-phoenix'">Get The Phoenix Guide &rarr;</button>
+        <a class="result-link" href="https://stan.store/jennifercee/p/the-scorpio-reset">or get the full Scorpio Reset guide</a>
+      </div>
+    </div>
+
+    <div class="result-screen" id="result-blend">
+      <svg class="result-mark" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14,68 C36,76 56,68 64,48 C70,30 60,16 78,10 C90,6 102,12 98,24" stroke="#FF1A3C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="98" cy="24" r="5" fill="#FF1A3C"/>
+      </svg>
+      <div class="result-name">Your Type Is</div>
+      <div class="result-title" id="blend-title">A Blend</div>
+      <p class="result-desc">You're not just one pattern — you're a mix, and that's its own kind of intense. Start with whichever guide below feels closer, or get the full Scorpio Reset, which covers every pattern in one place.</p>
+      <div class="result-cta" id="blend-links"></div>
+    </div>
+
+    <div class="footer-mark">The Scorpio Reset</div>
+  </div>
+</div>
+
+<script>
+const answers = [];
+const TYPE_INFO = {
+  volcano: {label:"The Volcano", url:"https://stan.store/jennifercee/p/the-volcano"},
+  icestorm: {label:"The Ice Storm", url:"https://stan.store/jennifercee/p/the-ice-storm"},
+  detective: {label:"The Detective", url:"https://stan.store/jennifercee/p/the-detective"},
+  phoenix: {label:"The Phoenix", url:"https://stan.store/jennifercee/p/the-phoenix"}
+};
+
+function startQuiz(){
+  document.getElementById('intro').classList.remove('show');
+  document.getElementById('quiz').style.display = 'block';
+  buildProgress();
+  showQuestion(0);
+}
+
+function buildProgress(){
+  const p = document.getElementById('progress');
+  p.innerHTML = '';
+  for(let i=0;i<5;i++){
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.id = 'dot-'+i;
+    p.appendChild(d);
+  }
+}
+
+function showQuestion(idx){
+  document.querySelectorAll('.question').forEach(q=>q.classList.remove('show'));
+  const q = document.querySelector('.question[data-q="'+idx+'"]');
+  if(q) q.classList.add('show');
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.classList.remove('active','done');
+    if(i < idx) d.classList.add('done');
+    if(i === idx) d.classList.add('active');
+  });
+}
+
+document.querySelectorAll('.opt').forEach(opt=>{
+  opt.addEventListener('click', function(){
+    const qDiv = this.closest('.question');
+    const qIdx = parseInt(qDiv.getAttribute('data-q'));
+    answers[qIdx] = this.getAttribute('data-val');
+    if(qIdx < 4){
+      showQuestion(qIdx+1);
+    } else {
+      finishQuiz();
+    }
+  });
+});
+
+function finishQuiz(){
+  document.getElementById('quiz').style.display = 'none';
+  const counts = {};
+  answers.forEach(a=>{ counts[a] = (counts[a]||0) + 1; });
+  let max = 0;
+  Object.values(counts).forEach(v=>{ if(v>max) max = v; });
+  const winners = Object.keys(counts).filter(k=>counts[k]===max);
+
+  if(winners.length === 1){
+    document.getElementById('result-'+winners[0]).classList.add('show');
+  } else {
+    const titles = winners.map(w=>TYPE_INFO[w].label).join(' & ');
+    document.getElementById('blend-title').textContent = titles;
+    const linksDiv = document.getElementById('blend-links');
+    linksDiv.innerHTML = '';
+    winners.forEach(w=>{
+      const btn = document.createElement('button');
+      btn.className = 'btn secondary';
+      btn.style.marginBottom = '4px';
+      btn.textContent = 'Get ' + TYPE_INFO[w].label + ' \u2192';
+      btn.onclick = function(){ window.location.href = TYPE_INFO[w].url; };
+      linksDiv.appendChild(btn);
+    });
+    const fullLink = document.createElement('a');
+    fullLink.className = 'result-link';
+    fullLink.href = 'https://stan.store/jennifercee/p/the-scorpio-reset';
+    fullLink.textContent = 'or get the full Scorpio Reset guide';
+    linksDiv.appendChild(fullLink);
+    document.getElementById('result-blend').classList.add('show');
+  }
+}
+</script>
+
+</body>
+</html>
